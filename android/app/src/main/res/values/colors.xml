@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="amoled_black">#FF000000</color>
+    <color name="text_primary">#FFFAFAFA</color>
+    <color name="text_muted">#FFA1A1AA</color>
+</resources>

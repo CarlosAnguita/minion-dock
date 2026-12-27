@@ -1,0 +1,30 @@
+# Android / Gradle
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/*.iml
+android/.idea/
+android/captures/
+*.apk
+*.ap_
+*.aab
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Node / Playwright local
+node_modules/
+preview/tests/output/
+playwright-report/
+test-results/
+
+# Secrets
+.env
+.env.*
+*.keystore
+*.jks

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <title>Minion Dock · vista previa POCO X4 Pro</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="stage">
+      <div
+        id="phone"
+        class="phone"
+        role="application"
+        aria-label="Pantalla AMOLED horizontal 20:9"
+      >
+        <div id="shift" class="shift">
+          <section id="screensaver" class="screensaver" aria-live="polite">
+            <div class="avatar-pane">
+              <canvas id="minion" width="720" height="720" aria-label="Avatar Minion"></canvas>
+            </div>
+            <div class="info-pane">
+              <div id="clock" class="clock">00:00</div>
+              <div id="date" class="date">domingo, 27 dic</div>
+              <div id="weather" class="weather">
+                <div class="weather-now">
+                  <span id="weather-icon" class="weather-icon" aria-hidden="true">·</span>
+                  <span id="weather-temp" class="weather-temp">--°</span>
+                </div>
+                <div id="weather-desc" class="weather-desc">Palma de Mallorca</div>
+                <div id="weather-range" class="weather-range">mín --° · máx --°</div>
+              </div>
+            </div>
+          </section>
+
+          <section id="grok" class="grok hidden" aria-label="Vista simulada de Grok Bot">
+            <header class="grok-header">
+              <div>
+                <p class="grok-kicker">Grok Bot</p>
+                <h1>Bots recientes</h1>
+              </div>
+              <button id="back-minion" class="ghost-btn" type="button">Volver a Minion</button>
+            </header>
+            <ul class="bot-list">
+              <li>
+                <span class="bot-avatar">A</span>
+                <div>
+                  <strong>Asistente de escritorio</strong>
+                  <p>Listo para retomar el trabajo del dock</p>
+                </div>
+              </li>
+              <li>
+                <span class="bot-avatar">C</span>
+                <div>
+                  <strong>Calendario y correo</strong>
+                  <p>Revisa la agenda de hoy</p>
+                </div>
+              </li>
+              <li>
+                <span class="bot-avatar">I</span>
+                <div>
+                  <strong>Investigación</strong>
+                  <p>Última sesión guardada en la nube</p>
+                </div>
+              </li>
+            </ul>
+            <p class="grok-hint">Toca cualquier zona para simular actividad. Tras inactividad vuelve Minion.</p>
+          </section>
+        </div>
+
+        <div id="dimmer" class="dimmer hidden" aria-hidden="true">
+          <p>PC apagado · pantalla atenuada</p>
+          <p class="dimmer-sub">Pulsa el botón de encendido manual para mantenerla activa</p>
+        </div>
+      </div>
+    </div>
+
+    <aside id="sim-bar" class="sim-bar">
+      <button id="sim-toggle" class="sim-toggle" type="button" aria-expanded="true">
+        Simulación
+      </button>
+      <div id="sim-body" class="sim-body">
+        <label class="switch">
+          <input id="pc-toggle" type="checkbox" checked />
+          <span id="pc-label">PC encendido</span>
+        </label>
+        <button id="manual-power" type="button">Botón de encendido manual</button>
+        <label class="idle-label">
+          Inactividad
+          <input id="idle-seconds" type="number" min="3" max="120" value="10" />
+          s
+        </label>
+        <label>
+          Avatar
+          <select id="avatar-style">
+            <option value="blob" selected>Blob oscuro</option>
+            <option value="classic">Minion amarillo clásico</option>
+            <option value="custom">Imagen propia</option>
+          </select>
+        </label>
+        <label class="file-label">
+          Subir imagen
+          <input id="avatar-file" type="file" accept="image/*" />
+        </label>
+        <button id="fullscreen" type="button">Pantalla completa</button>
+        <p id="sim-status" class="sim-status">Salvapantallas Minion · PC encendido</p>
+      </div>
+    </aside>
+
+    <script src="state.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
