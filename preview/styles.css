@@ -1,0 +1,291 @@
+:root {
+  --amoled: #000000;
+  --text: #f4f4f5;
+  --muted: #a1a1aa;
+  --line: #27272a;
+  --accent: #e4e4e7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: #050505;
+  color: var(--text);
+  font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+}
+
+.stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 16px 16px 120px;
+}
+
+.phone {
+  position: relative;
+  width: min(96vw, calc((100vh - 140px) * 20 / 9));
+  aspect-ratio: 20 / 9;
+  background: var(--amoled);
+  overflow: hidden;
+  border-radius: 18px;
+  box-shadow: 0 0 0 1px #111, 0 24px 80px rgba(0, 0, 0, 0.65);
+  cursor: pointer;
+}
+
+.shift {
+  position: absolute;
+  inset: 0;
+  background: var(--amoled);
+  transition: transform 1.8s ease-in-out;
+}
+
+.screensaver,
+.grok {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  background: var(--amoled);
+}
+
+.screensaver {
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  padding: 4% 5%;
+}
+
+.avatar-pane {
+  display: grid;
+  place-items: center;
+  height: 100%;
+}
+
+#minion {
+  width: min(78%, 420px);
+  height: auto;
+  background: #000000;
+}
+
+.info-pane {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding-left: 4%;
+}
+
+.clock {
+  font-size: clamp(64px, 12vw, 148px);
+  font-weight: 250;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+  color: #fafafa;
+}
+
+.date {
+  font-size: clamp(18px, 2.4vw, 32px);
+  color: #d4d4d8;
+  text-transform: lowercase;
+}
+
+.weather {
+  margin-top: 18px;
+}
+
+.weather-now {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.weather-icon {
+  font-size: clamp(28px, 3.4vw, 44px);
+}
+
+.weather-temp {
+  font-size: clamp(32px, 4.2vw, 56px);
+  font-weight: 300;
+}
+
+.weather-desc,
+.weather-range {
+  color: var(--muted);
+  font-size: clamp(14px, 1.6vw, 22px);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.grok {
+  padding: 4.5% 5%;
+  grid-template-rows: auto 1fr auto;
+  gap: 18px;
+}
+
+.grok-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.grok-kicker {
+  margin: 0;
+  color: var(--muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+.grok h1 {
+  margin: 4px 0 0;
+  font-weight: 450;
+  font-size: clamp(24px, 3vw, 36px);
+}
+
+.bot-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.bot-list li {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 16px;
+  border: 1px solid #1a1a1a;
+  border-radius: 16px;
+  background: #050505;
+}
+
+.bot-list p {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+.bot-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #171717;
+  color: #fafafa;
+}
+
+.ghost-btn,
+.sim-bar button,
+.sim-bar select,
+.sim-bar input[type="number"] {
+  background: #111;
+  color: #fafafa;
+  border: 1px solid #2a2a2a;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font: inherit;
+}
+
+.ghost-btn {
+  cursor: pointer;
+}
+
+.grok-hint {
+  margin: 0;
+  color: #71717a;
+  font-size: 13px;
+}
+
+.dimmer {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.92);
+  color: #3f3f46;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  gap: 8px;
+  z-index: 3;
+}
+
+.dimmer p {
+  margin: 0;
+}
+
+.dimmer-sub {
+  font-size: 13px;
+}
+
+.sim-bar {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  background: rgba(10, 10, 10, 0.94);
+  border: 1px solid #222;
+  border-radius: 14px;
+  z-index: 10;
+}
+
+.sim-toggle {
+  width: 100%;
+  text-align: left;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 10px 14px !important;
+  cursor: pointer;
+}
+
+.sim-body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: center;
+  padding: 0 14px 12px;
+}
+
+.sim-bar.collapsed .sim-body {
+  display: none;
+}
+
+.switch,
+.idle-label,
+.sim-bar label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: #d4d4d8;
+  font-size: 14px;
+}
+
+.file-label input {
+  max-width: 180px;
+}
+
+.sim-status {
+  margin: 0;
+  color: #a1a1aa;
+  font-size: 13px;
+  width: 100%;
+}
+
+.phone:fullscreen,
+.phone:-webkit-full-screen {
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  border-radius: 0;
+  aspect-ratio: auto;
+}
+
+@media (max-width: 800px) {
+  .screensaver {
+    grid-template-columns: 1fr 1fr;
+  }
+}

@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/amoled_black"
+    android:padding="24dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_title"
+            android:textColor="@color/text_primary"
+            android:textSize="28sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Estilo del avatar"
+            android:textColor="@color/text_muted" />
+
+        <RadioGroup
+            android:id="@+id/styleGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <RadioButton
+                android:id="@+id/styleBlob"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Blob oscuro"
+                android:textColor="@color/text_primary" />
+
+            <RadioButton
+                android:id="@+id/styleClassic"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Minion amarillo clásico"
+                android:textColor="@color/text_primary" />
+
+            <RadioButton
+                android:id="@+id/styleCustom"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Imagen propia"
+                android:textColor="@color/text_primary" />
+        </RadioGroup>
+
+        <Button
+            android:id="@+id/pickImage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Elegir imagen" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="App de Grok Bot"
+            android:textColor="@color/text_muted" />
+
+        <Spinner
+            android:id="@+id/appSpinner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Inactividad hasta volver a Minion (segundos)"
+            android:textColor="@color/text_muted" />
+
+        <EditText
+            android:id="@+id/idleTimeout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="number"
+            android:text="60"
+            android:textColor="@color/text_primary" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="IP LAN del PC (opcional, si no usas adb reverse)"
+            android:textColor="@color/text_muted" />
+
+        <EditText
+            android:id="@+id/lanHost"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="192.168.1.10"
+            android:inputType="text"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_muted" />
+
+        <CheckBox
+            android:id="@+id/useRoot"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Usar root para despertar/apagar pantalla"
+            android:textColor="@color/text_primary" />
+
+        <CheckBox
+            android:id="@+id/floatingButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Botón flotante Volver a Minion"
+            android:textColor="@color/text_primary" />
+
+        <Button
+            android:id="@+id/saveButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Guardar" />
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Minion Dock</string>
+    <string name="settings_title">Ajustes del dock</string>
+    <string name="notification_channel">Dock Minion</string>
+    <string name="notification_title">Minion Dock activo</string>
+    <string name="notification_text">Sincronizando pantalla con el PC</string>
+    <string name="return_to_minion">Volver a Minion</string>
+    <string name="weather_fallback">Sin datos del tiempo</string>
+    <string name="palma">Palma de Mallorca</string>
+</resources>
